@@ -5,7 +5,7 @@
 \usepackage{fontspec}
 \IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{Arimo}\PackageWarningNoLine{MCDI517}{Arial no disponible; instalar Arial antes de entregar}}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.3}
 
 % ===================== Página y utilidades ========================
 \usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
@@ -16,14 +16,14 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage[most]{tcolorbox}
-\usepackage{hyperref}
-\usepackage{xurl}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{float}
 \usepackage{longtable}
 \usepackage{needspace}
-\graphicspath{{sumativas/S1/Informe/}{outputs/figures/}}
+\usepackage{hyperref}
+\usepackage{xurl}
+\graphicspath{{./}{figures/}{../../../outputs/figures/}{outputs/figures/}{sumativas/S1/Informe/}}
 
 % ===================== Etiquetas en español (sin babel) ===========
 \renewcommand{\contentsname}{Índice}
@@ -50,8 +50,8 @@
 % ===================== Estilo de títulos ===========================
 \titleformat{\section}{\large\bfseries\color{negro}}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{negro}}{\thesubsection}{0.5em}{}
-\titlespacing*{\section}{0pt}{0.8em}{0.25em}
-\titlespacing*{\subsection}{0pt}{0.55em}{0.18em}
+\titlespacing*{\section}{0pt}{0.55em}{0.12em}
+\titlespacing*{\subsection}{0pt}{0.35em}{0.08em}
 
 % ===================== Pie de página ===============================
 \pagestyle{fancy}
@@ -77,21 +77,24 @@
 \newcommand{\proyRepo}{\url{\repoURL}}
 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.15em}
+\setlength{\parskip}{0.08em}
 \setlength{\tabcolsep}{4pt}
-\setlength{\intextsep}{5pt plus 2pt minus 2pt}
-\setlength{\abovecaptionskip}{4pt}
-\setlength{\belowcaptionskip}{3pt}
+\setlength{\intextsep}{3pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\aboverulesep}{0.25ex}
+\setlength{\belowrulesep}{0.25ex}
 \setlength{\emergencystretch}{2em}
 
 \begin{document}
-\pagenumbering{gobble}
+\pagenumbering{roman}
+\hypersetup{pageanchor=false}
 
 % ===================== Portada =====================================
 \thispagestyle{empty}
 \begin{center}
 \vspace*{0.2cm}
-\IfFileExists{sumativas/S1/Informe/logo_unab.png}{\includegraphics[height=2.2cm]{sumativas/S1/Informe/logo_unab.png}}{\textbf{Universidad Andrés Bello}}\\[0.6cm]
+\IfFileExists{logo_unab.png}{\includegraphics[height=2.2cm]{logo_unab.png}}{\IfFileExists{sumativas/S1/Informe/logo_unab.png}{\includegraphics[height=2.2cm]{sumativas/S1/Informe/logo_unab.png}}{\textbf{Universidad Andrés Bello}}}\\[0.6cm]
 
 {\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
 {\footnotesize\color{grisclaro}MCDI517: Actividad de certificación del Diplomado en Ciencia de Datos}\\[0.8cm]
@@ -118,20 +121,23 @@ Repositorio GitHub:  & \proyRepo \\
 
 \clearpage
 \pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\setcounter{tocdepth}{2}
 
 
 \tableofcontents
 \clearpage
 \section*{Introducción}
+\phantomsection
 \addcontentsline{toc}{section}{Introducción}
 La dificultad para anticipar denegaciones hipotecarias motiva el estudio de una herramienta de apoyo a la revisión humana, con atención a las disparidades en el acceso al crédito. Esta primera fase analiza los registros HMDA de Delaware (2023--2024), integra y prepara las fuentes, explora sus características y verifica su calidad. Conforme al encuadre de la asignatura (Universidad Andrés Bello, 2026a, 2026b), se planifica comparar regresión logística, Random Forest y Gradient Boosting con desarrollo en 2023 y prueba temporal en 2024, sin entrenar modelos en S1. Los métodos numéricos complementan el análisis para evaluar precisión, sensibilidad e incertidumbre.
 
 \section{Encuadre del problema (C1--C3)}
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Definición del objetivo y viabilidad}
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Seis elementos del encuadre (notebook 00.1).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.69\linewidth}@{}}
 \toprule
@@ -151,11 +157,11 @@ y_i=\begin{cases}1,&\text{si }\mathrm{action\_taken}_i=3,\\0,&\text{si }\mathrm{
 \]
 \textbf{Pertinencia:} HMDA aporta etiquetas históricas, variables financieras candidatas y atributos demográficos; dos períodos permiten validación temporal. \textbf{Utilidad:} ordenar casos según riesgo estimado para distribuir revisiones humanas de antecedentes, documentación y criterios aplicados. No se automatiza la decisión crediticia ni se demuestra la eficacia de la intervención o discriminación causal con estos registros.
 
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Identificación de stakeholders}
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Actores, necesidades y efectos sobre el diseño (notebook 00.2).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
 \toprule
@@ -170,11 +176,11 @@ Reguladores & Respeto al marco crediticio & Supervisión & Evidencia documentada
 \end{tabular}
 \end{table}
 La capacidad del responsable limita el volumen de alertas; los analistas necesitan resultados interpretables para revisar antecedentes. La protección de solicitantes y la supervisión regulatoria y de auditoría exigen información previa a la decisión, trazabilidad y separación de atributos sensibles. El alcance se restringe al apoyo a la revisión humana, no al otorgamiento automático.
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Clasificación y priorización de requisitos}
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Requisitos funcionales, no funcionales y normativos (notebook 00.3).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
 \toprule
@@ -194,11 +200,11 @@ RN-02 / Normativo & Respetar privacidad & Solicitantes & HMDA público modificad
 \end{table}
 Referencia normativa de contexto: Regulation B (12 C.F.R. pt. 1002). No se certifica cumplimiento legal; las restricciones operativas son propuestas.
 
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Costos de errores y alcance}
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Consecuencias hipotéticas de la clasificación (notebook 00.4).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}@{}}
 \toprule
@@ -214,15 +220,15 @@ VN & Trámite habitual de aprobación histórica & Sin carga adicional \\
 Se prioriza estudiar FN sin ignorar capacidad y FP. Los costos relativos y el umbral se validarán después de entrenar; no hay costos monetarios ni efecto causal medidos.
 
 \section{Recolección y preprocesamiento de datos (C5--C8)}
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Fuentes, integración y trazabilidad}
-Se descargaron automáticamente los archivos de Delaware de 2023 y 2024, para las acciones 1–3. Los originales se guardan en \texttt{data/raw}, fuera de Git. La caché se reutiliza solo si coincide con la consulta y su SHA-256; la tabla de fuentes conserva fecha, URL, tamaño y filas. La API puede actualizar sus datos: el hash identifica la versión descargada.
+Se descargaron automáticamente los archivos de Delaware de 2023 y 2024, para las acciones 1–3, de acuerdo con las bases propuestas en el curso (Maidana \& Ruete, 2026). Los originales se guardan en \texttt{data/raw}, fuera de Git. La caché se reutiliza solo si coincide con la consulta y su SHA-256; la tabla de fuentes conserva fecha, URL, tamaño y filas. La API puede actualizar sus datos: el hash identifica la versión descargada.
 
 Fuentes: Consumer Financial Protection Bureau (s. f.-a, s. f.-b, s. f.-c). La consulta ya se encuentra filtrada: no se midieron exclusiones del universo completo. Las 99 columnas son comunes y tienen el mismo orden; se concatenan los archivos anuales y se conserva el año de actividad.
 
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Dimensiones de las fuentes antes de integrar. Total: 64.680 filas.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
 \toprule
@@ -233,47 +239,47 @@ Fuentes: Consumer Financial Protection Bureau (s. f.-a, s. f.-b, s. f.-c). La co
 \bottomrule
 \end{tabular}
 \end{table}
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Limpieza y transformación: técnica, criterio y efecto}
-Se aplica una lista explícita de campos candidatos, no una conversión global. En variables numéricas seleccionadas, \texttt{NA}, \texttt{Exempt} y vacíos se registran por separado y se convierten a faltantes analíticos. Los códigos categóricos se mantienen como texto. La manipulación de datos tabulares con Pandas se relaciona con VanderPlas (2017). La imputación se ajustará dentro de cada fold en S2.
+Se aplica una lista explícita de campos candidatos, no una conversión global. En variables numéricas seleccionadas, \texttt{NA}, \texttt{Exempt} y vacíos se registran por separado y se convierten a faltantes analíticos. Los códigos categóricos se mantienen como texto. La manipulación de datos tabulares con Pandas se relaciona con VanderPlas (2017). En S2 se imputarán los campos numéricos con la mediana de cada fold, se aplicará One-Hot Encoding a las categorías y se escalarán los campos numéricos cuando el algoritmo lo requiera. Cada paso se ajustará solo con el entrenamiento de cada fold para evitar fuga de información (James et al., 2023; Maidana, 2026).
 
 Se utiliza una lista conservadora de predictoras candidatas. Los montos y características registrados pueden diferir de los disponibles en la solicitud inicial: antes de uso operativo se debe comprobar disponibilidad real en el instante de revisión. Se excluyen tasas/costos finales, motivos de denegación, AUS, identificadores, proxies geográficos y demografía. La valoración de propiedad y su razón se mantienen solo para EDA por incertidumbre temporal.
 
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Registro de decisiones y efectos cuantitativos (notebook 08).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
 \toprule
 \textbf{Técnica} & \textbf{Criterio} & \textbf{Efecto observado} \\
 \midrule
-Concatenación & Esquema compatible & 30.784 + 33.896 = 64.680 filas \\
-Coincidencias & Sin clave original; sensibilidad & 58 conservadas; cambio de tasa 2023: $-0{,}01439$ pp \\
-Códigos y conversión & Reglas por campo & 2.802 celdas faltantes en 9 campos después de conversión \\
+Concatenación & Esquema compatible & 30.784 + 33.896 = 64.680 registros originales; 64.622 tras deduplicar \\
+Coincidencias exactas & Una repetición por año representa un duplicado público & 58 eliminadas antes de crear IDs; 64.622 registros; tasa 2023: $-0{,}01439$ pp \\
+Códigos y conversión & Reglas por campo & 2.769 celdas faltantes en 9 campos después de conversión \\
 Dominios positivos & Montos para razones & 0 celdas no positivas convertidas a faltantes \\
-IQR y máximo & No eliminar sin corroborar & 3.935 marcas campo-fila; 1 máximo; 0 filas eliminadas \\
-Unidades y razones & Ingreso en miles; denominador positivo & 1.393 razones préstamo/ingreso faltantes \\
+IQR y máximo & No eliminar sin corroborar & 3.934 marcas campo-fila; 1 máximo; 0 filas eliminadas \\
+Unidades y razones & Ingreso en miles; denominador positivo & 1.374 razones préstamo/ingreso faltantes \\
 Target y roles & Separar auditoría y prevenir fuga & 9 predictoras candidatas; 4 atributos de auditoría \\
-Partición temporal & No ajustar con 2024 & 30.784 desarrollo; 33.896 prueba \\
+Partición temporal & Deduplicar por año; no ajustar con 2024 & 30.755 desarrollo; 33.867 prueba \\
 Imputación y codificación & Ajustar dentro de folds & No ajustadas en S1; faltantes explícitos \\
 \bottomrule
 \end{tabular}
 \end{table}
 La conversión hace explícita la ausencia de información sin confundirla con cero ni recuperar datos por imputación. La separación de roles reduce el riesgo de fuga y permite la auditoría. Las pruebas de sensibilidad se realizaron en copias de 2023.
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Sensibilidad de coincidencias y valores extremos}
-Se conservan las filas coincidentes porque el archivo público modificado no contiene un identificador único de solicitud. La repetición aparente no prueba duplicación real. En 2023 se comparó una copia sin coincidencias exactas, conservando la población principal.
+Se eliminaron 29 coincidencias exactas adicionales por año antes de crear \texttt{row\_id}. Se asume que las filas idénticas dentro del mismo período son duplicaciones del registro público; al no existir un identificador original de solicitud, no puede descartarse que dos solicitudes distintas compartan todos los campos publicados. Se conserva la tabla de sensibilidad con los datos originales para mostrar el efecto de este supuesto.
 
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Sensibilidad de coincidencias en 2023.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
 \toprule
 \textbf{Escenario} & \textbf{Solicitudes} & \textbf{Denegadas} & \textbf{Tasa (\%)} & \textbf{Mediana ingreso (miles USD)} \\
 \midrule
 Original & 30.784 & 8.040 & 26,11746 & 97 \\
-Sin coincidencias & 30.755 & 8.028 & 26,10307 & 97 \\
+Deduplicado & 30.755 & 8.028 & 26,10307 & 97 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -283,23 +289,23 @@ El CFPB (s. f.-d) advierte sobre posibles valores atípicos en ingresos y montos
 
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Influencia de la observación de ingreso máximo (notebook 7.4).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
 \toprule
 \textbf{Indicador} & \textbf{Completo} & \textbf{Sin máximo} \\
 \midrule
-Media ingreso (USD) & 4.591.726 & 133.627 \\
+Media ingreso (USD) & 4.593.223 & 133.618 \\
 Mediana ingreso (USD) & 97.000 & 97.000 \\
-Desviación (USD) & 767.117.216 & 540.475 \\
-Pearson & 0,9994 & 0,1151 \\
-Spearman & 0,3958 & 0,3957 \\
-Condición estandarizada & 60,96 & 1,24 \\
+Desviación (USD) & 767.246.800 & 540.557 \\
+Pearson & 0,9994 & 0,1152 \\
+Spearman & 0,3959 & 0,3958 \\
+Condición estandarizada & 60,97 & 1,24 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Al retirar las 29 coincidencias de 2023, la tasa disminuye 0,01439 puntos porcentuales y las medianas de ingreso y préstamo permanecen estables. La conservación de estas filas evita descartar solicitudes potencialmente distintas; el resultado no garantiza que sean irrelevantes para todos los grupos o modelos. El ingreso máximo altera fuertemente la media y Pearson, mientras que la mediana y Spearman apenas cambian. Se conserva por falta de evidencia de error y se recomienda evaluar transformaciones robustas en S2. El condicionamiento es diagnóstico, no una medida de desempeño predictivo.
-\Needspace{3\baselineskip}
+Al retirar las 29 coincidencias de 2023, la tasa disminuye 0,01439 puntos porcentuales y las medianas de ingreso y préstamo permanecen estables. El supuesto de deduplicación cambia el conjunto analítico en 58 filas; los CSV originales se mantienen intactos y el contraste permite conservar trazabilidad del efecto. El ingreso máximo altera fuertemente la media y Pearson, mientras que la mediana y Spearman apenas cambian. Se conserva por falta de evidencia de error y se recomienda evaluar transformaciones robustas en S2. El condicionamiento es diagnóstico, no una medida de desempeño predictivo.
+\Needspace{2\baselineskip}
 \subsection{Ingeniería de variables y métodos numéricos}
 \texttt{income} está en miles de USD; \texttt{loan\_amount} y \texttt{property\_value} en USD. Se usa \texttt{float64}. Las razones se calculan solo con denominador positivo, sin infinitos. El monto público está redondeado; las razones son aproximadas (Consumer Financial Protection Bureau, s. f.-c, s. f.-e).
 
@@ -308,7 +314,7 @@ I_{USD}=1000 I_{HMDA},\qquad r=\frac{\mathrm{loan\_amount}}{I_{USD}},\quad I_{US
 \]
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Diagnóstico de representación de punto flotante (notebook 3.1).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
 \toprule
@@ -322,86 +328,91 @@ property\_value & 3 & 8 \\
 \end{table}
 La diferencia absoluta máxima observada es de 8 USD en préstamo y propiedad; conservar float64 evita esa pérdida adicional de representación. La comprobación no demuestra exactitud respecto de los montos reales, que pueden estar redondeados en la fuente. Unidades y tratamiento se justifican mediante la representación de punto flotante y la aritmética computacional (Risso, 2003, 2019a).
 
-\paragraph{Álgebra lineal y estabilidad numérica.} Se compararon Pearson y Spearman y se calculó el número de condición mediante SVD sobre 29.391 casos completos de las tres predictoras numéricas (Risso, 2023). La reducción de $1{,}84\times10^8$ a 60,96 tras estandarizar, y a 1,24 sin el máximo, evidencia sensibilidad a escalas y extremos. Esto fundamenta estudiar estabilidad y regularización en S2, sin afirmar una mejora predictiva todavía no medida.
+\paragraph{Álgebra lineal y estabilidad numérica.} Se compararon Pearson y Spearman y se calculó el número de condición mediante SVD sobre 29.381 casos completos de las tres predictoras numéricas (Risso, 2023). La reducción de $1{,}84\times10^8$ a 60,97 tras estandarizar, y a 1,24 sin el máximo, evidencia sensibilidad a escalas y extremos. Esto fundamenta estudiar estabilidad y regularización en S2, sin afirmar una mejora predictiva todavía no medida.
 \[
 \kappa(X)=\frac{\sigma_{\max}(X)}{\sigma_{\min}(X)}.
 \]
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Condicionamiento antes y después de estandarizar (notebook 7.4).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
 \toprule
 \textbf{Matriz} & \textbf{Casos completos} & \textbf{Número de condición} \\
 \midrule
-Original centrada & 29.391 & 183.825.723,98 \\
-Estandarizada & 29.391 & 60,96 \\
+Original centrada & 29.381 & 183.828.900 \\
+Estandarizada & 29.381 & 60,97 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Análisis exploratorio de datos}
 Análisis exclusivo de 2023: distribuciones, relaciones, valores atípicos y equidad descriptiva. Los histogramas se limitan a percentiles 1–99 por legibilidad; los cálculos y datos no se recortan. Los boxplots ocultan los puntos extremos únicamente para visualizar las cajas.
 
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Resultado histórico de las solicitudes de 2023.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
 \toprule
 \textbf{Resultado} & \textbf{Cantidad} & \textbf{Tasa} \\
 \midrule
-Aprobada (1 o 2) & 22.744 & 73,88 \% \\
-Denegada (3) & 8.040 & 26,12 \% \\
+Aprobada (1 o 2) & 22.727 & 73,90 \% \\
+Denegada (3) & 8.028 & 26,10 \% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]\centering
-\includegraphics[width=.62\linewidth]{02_distribuciones.png}
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\includegraphics[width=.94\linewidth]{02_distribuciones.png}
 \caption{Distribuciones de desarrollo; vista de percentiles 1--99.}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=.60\linewidth]{04_finalidad.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\includegraphics[width=.94\linewidth]{04_finalidad.png}
 \caption{Tasa histórica de denegación por finalidad en 2023.}
+\end{minipage}
 \end{figure}
-Las distribuciones presentan colas derechas pronunciadas: la mediana del préstamo es 205.000 USD (cuartiles Q1 y Q3: 95.000 y 335.000 USD), frente a una media de 294.285 USD. Las medianas de préstamo e ingreso son inferiores entre las denegadas (105.000 y 73.000 USD) que entre las aprobadas (245.000 y 106.000 USD). Por finalidad, los códigos 1 y 4 registran tasas de 14,97\% ($n=16.239$) y 47,77\% ($n=3.917$); el código 5 tiene un solo caso y no permite una comparación estable. Estas asociaciones descriptivas respaldan evaluar las variables candidatas y métodos robustos, no inferir causalidad. La prevalencia de denegación de 26,12\% fundamenta la elección de Average Precision.
-\Needspace{3\baselineskip}
+Las distribuciones presentan colas derechas pronunciadas: la mediana del préstamo es 205.000 USD (cuartiles Q1 y Q3: 95.000 y 335.000 USD), frente a una media de 294.450,17 USD. Las medianas de préstamo e ingreso son inferiores entre las denegadas (105.000 USD y 73 miles de USD reportados) que entre las aprobadas (245.000 USD y 106 miles de USD reportados). Por finalidad, los códigos 1 y 4 registran tasas de 14,95\% ($n=16.219$) y 47,76\% ($n=3.911$); el código 5 tiene un solo caso y no permite una comparación estable. Estas asociaciones descriptivas respaldan evaluar las variables candidatas y métodos robustos, no inferir causalidad. La prevalencia de denegación de 26,10\% fundamenta la elección de Average Precision.
+\Needspace{2\baselineskip}
 \subsection{Equidad e incertidumbre mediante Bootstrap}
 Estimando: tasa de denegación de cada grupo de solicitudes. Se remuestrean instituciones (\texttt{lei}) con reemplazo, conservando sus recuentos por grupo, para considerar dependencia intrainstitucional. 2.000 réplicas, semilla 42, percentiles 2,5 y 97,5 (Efron \& Tibshirani, 1993; Risso, 2019b). Intervalos exploratorios bajo supuesto de instituciones intercambiables; HMDA no es una muestra aleatoria simple. No prueban discriminación ni incertidumbre de un censo fijo. El remuestreo por institución evita tratar todas las solicitudes como observaciones independientes bajo este esquema exploratorio.
 
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Selección de tasas históricas e intervalos por institución; tabla completa en evidencias.}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
 \toprule
 \textbf{Grupo} & \textbf{n} & \textbf{Tasa (\%)} & \textbf{IC 95 \%} \\
 \midrule
-Black or African American & 5.537 & 36,75 & 30,16–42,79 \\
-White & 17.789 & 21,97 & 17,34–26,39 \\
-Hispanic or Latino & 1.862 & 35,66 & 26,49–44,00 \\
-Not Hispanic or Latino & 23.481 & 24,65 & 20,06–29,02 \\
-Female & 8.452 & 30,56 & 24,54–36,36 \\
-Male & 9.427 & 29,80 & 24,29–34,99 \\
+Black or African American & 5,535 & 36.73 & 30.14–42.74 \\
+White & 17,780 & 21.95 & 17.32–26.34 \\
+Hispanic or Latino & 1,859 & 35.61 & 26.49–43.99 \\
+Not Hispanic or Latino & 23,473 & 24.63 & 20.05–29.00 \\
+Female & 8,450 & 30.54 & 24.53–36.35 \\
+Male & 9,419 & 29.77 & 24.26–34.93 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Las diferencias observadas entre las categorías Black or African American y White alcanzan 14,78 puntos porcentuales; entre Hispanic or Latino y Not Hispanic or Latino, 11,01 puntos. El intervalo del grupo hispano es más amplio que el del no hispano, y los intervalos de Female y Male se superponen. Los tamaños de grupo y la heterogeneidad institucional condicionan la precisión; los intervalos marginales no constituyen una prueba de diferencias. Factores financieros y de composición pueden contribuir a las disparidades. En S3 se evaluarán FPR y FNR por grupo, distinguiéndolas de las tasas históricas (Hardt et al., 2016).
-\Needspace{3\baselineskip}
+Las diferencias observadas entre las categorías Black or African American y White alcanzan 14,78 puntos porcentuales; entre Hispanic or Latino y Not Hispanic or Latino, 10,98 puntos. El intervalo del grupo hispano es más amplio que el del no hispano, y los intervalos de Female y Male se superponen. Los tamaños de grupo y la heterogeneidad institucional condicionan la precisión; los intervalos marginales no constituyen una prueba de diferencias. Factores financieros y de composición pueden contribuir a las disparidades. En S3 se evaluarán FPR y FNR por grupo, distinguiéndolas de las tasas históricas (Hardt et al., 2016).
+\Needspace{2\baselineskip}
 \subsection{Indicadores cuantitativos de calidad}
-
+\vspace{-0.15cm}
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
+\setlength{\tabcolsep}{2pt}
 \caption{Indicadores de completitud y tipos, 2023.}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
 \toprule
 \textbf{Campo} & \textbf{Completitud antes (\%)} & \textbf{Después (\%)} & \textbf{Tipo final} \\
 \midrule
 loan\_amount & 100,00 & 100,00 & float64 \\
-income & 96,18 & 96,18 & float64 \\
-property\_value & 94,71 & 94,71 & float64 \\
+income & 96,18 & 96,24 & float64 \\
+property\_value & 94,71 & 94,76 & float64 \\
 loan\_type & 100,00 & 100,00 & string \\
 loan\_purpose & 100,00 & 100,00 & string \\
 occupancy\_type & 100,00 & 100,00 & string \\
@@ -409,24 +420,23 @@ construction\_method & 100,00 & 100,00 & string \\
 lien\_status & 100,00 & 100,00 & string \\
 preapproval & 100,00 & 100,00 & string \\
 action\_taken & 100,00 & 100,00 & string \\
-income\_usd & — & 96,18 & float64 \\
-loan\_income\_ratio & — & 95,47 & float64 \\
-loan\_property\_ratio & — & 94,71 & float64 \\
+income\_usd & — & 96,24 & float64 \\
+loan\_income\_ratio & — & 95,53 & float64 \\
+loan\_property\_ratio & — & 94,76 & float64 \\
 denied & — & 100,00 & int8 \\
 \bottomrule
 \end{tabular}
 \end{table}
-La completitud semántica de los campos de origen no disminuyó: el ingreso conserva 96,18\% y la razón préstamo/ingreso alcanza 95,47\% (1.393 faltantes). La unicidad de contenido se mantiene en 99,9058\% para 2023 y 99,9144\% para 2024; el identificador técnico alcanza 100\%, sin demostrar unicidad de solicitudes. La consistencia de tipos mejora de 7/10 campos de origen a 10/10; los 14 campos finales evaluados cumplen el tipo esperado. El 100\% de los valores informados satisface los dominios operativos comprobados; sobre el total, los porcentajes válidos coinciden con la completitud. Esto no acredita veracidad de extremos. El objetivo binario es completo y válido al 100\%.
+Tras eliminar coincidencias, la completitud del ingreso es 96,24\% y la de la razón préstamo/ingreso 95,53\% (1.374 faltantes). La deduplicación lleva la unicidad de contenido a 100\% en ambos años; el ID técnico también es 100\% único, sin demostrar que cada fila corresponda a una solicitud distinta. La consistencia de tipos mejora de 7/10 campos de origen a 10/10; los 14 campos finales evaluados cumplen el tipo esperado. El 100\% de los valores informados satisface los dominios operativos comprobados; sobre el total, los porcentajes válidos coinciden con la completitud. Esto no acredita veracidad de extremos. El objetivo binario es completo y válido al 100\%.
 
 En conjunto, los indicadores respaldan la aptitud estructural para iniciar S2, condicionada a imputación, codificación y transformaciones dentro de la validación interna, así como a verificar disponibilidad previa de las predictoras. En 2024 solo se realizaron controles estructurales; no se certifica aptitud operativa.
 
-\clearpage
 \section{Planificación del modelamiento (C4)}
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Algoritmos supervisados candidatos}
 
 \begin{table}[H]
-\centering\small\setstretch{1.12}
+\centering\normalsize\onehalfspacing
 \caption{Modelos candidatos y requisitos de preprocesamiento (notebook 09).}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
 \toprule
@@ -438,13 +448,13 @@ Gradient Boosting & Modelado secuencial de errores (Friedman, 2001) & Imputació
 \bottomrule
 \end{tabular}
 \end{table}
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Validación temporal y métricas}
 \textbf{Validación:} desarrollo 2023; CV estratificada interna (propuesta 5 folds, semilla 42), con análisis de sensibilidad por LEI si procede. Toda imputación, codificación y escalamiento dentro del pipeline de cada fold. Selección de modelo y umbral únicamente en 2023 mediante predicciones fuera de fold o validación independiente; después reajuste con 2023 y evaluación única en 2024. Una referencia sin aprendizaje será el predictor constante de prevalencia.
 
-\textbf{Métrica primaria:} Average Precision (AP, resumen de Precision–Recall, no idéntico al área trapezoidal). El desbalance observado justifica priorizar desempeño sobre la clase denegada (Saito \& Rehmsmeier, 2015). Complementos: recall, precision, F2, ROC-AUC y calibración; matriz de confusión a umbral fijado. Auditoría futura: FPR/FNR por grupo con denominadores, diferencias e incertidumbre. No hay métricas predictivas todavía.
+\textbf{Métrica primaria:} Average Precision (AP, resumen de Precision–Recall, no idéntico al área trapezoidal). El desbalance observado justifica priorizar desempeño sobre la clase denegada (Saito \& Rehmsmeier, 2015). Como los falsos negativos dejan sin revisión denegaciones que podrían revisarse, se informarán recall y F2 junto con AP: recall mide la proporción de denegaciones detectadas y F2 da mayor peso al recall que a la precisión a un umbral fijado. El umbral se seleccionará solo en 2023. Complementos: precision, ROC-AUC y calibración; matriz de confusión a umbral fijado. Auditoría futura: FPR/FNR por grupo con denominadores, diferencias e incertidumbre. No hay métricas predictivas todavía.
 
-\Needspace{3\baselineskip}
+\Needspace{2\baselineskip}
 \subsection{Optimización numérica y umbral}
 Para regresión logística, $p_i=\sigma(x_i^T\beta)$ y se minimiza la log-loss regularizada. Métodos de Newton o cuasi-Newton usan información del gradiente y curvatura; el diagnóstico de condición justifica estudiar escalamiento y regularización. El optimizador se escogerá en S2; aquí no se ajustan coeficientes.
 \[
@@ -453,46 +463,29 @@ J(t)=C_{FP}FP(t)+C_{FN}FN(t).
 Los costos son escenarios hipotéticos: carga de revisión adicional y oportunidad de revisión perdida. El umbral debe considerar capacidad humana y desempeño de 2023. No se fija un valor sin predicciones ni se ajusta sobre 2024. Se planifican escenarios y contingencia en fases posteriores.
 
 \paragraph{Continuidad de la matemática aplicada.}
-Durante la Sumativa 1 se incorporaron métodos de precisión
-numérica, aritmética computacional, análisis de sensibilidad,
-descomposición en valores singulares (SVD) y técnicas de
-remuestreo Bootstrap mediante simulación Monte Carlo,
-con el propósito de fortalecer la rigurosidad matemática,
-estadística y computacional del proyecto.
-
-En la Sumativa 2 se profundizará en el escalamiento de
-variables, la regularización, la estabilidad numérica y
-el análisis de convergencia de los métodos de optimización
-empleados en el modelamiento predictivo. En la Sumativa 3
-se abordará la optimización del umbral de clasificación,
-el análisis de escenarios de costos asociados a los errores
-de predicción y la estimación de incertidumbre de las métricas
-de desempeño y equidad entre grupos demográficos.
-
-Esta incorporación progresiva de herramientas matemáticas
-y numéricas constituye un aporte metodológico
-complementario, orientado a fortalecer la solidez científica del
-proyecto y proporcionar una fundamentación cuantitativa
-para las decisiones metodológicas y los resultados
-obtenidos en cada etapa.
+En S1 se aplicaron análisis de precisión y aritmética computacional, sensibilidad, SVD y Bootstrap mediante simulación Monte Carlo. En S2 se estudiarán escalamiento, regularización, estabilidad y convergencia de los optimizadores; en S3, selección del umbral, escenarios de costos FP/FN e incertidumbre en desempeño y equidad. Así, los diagnósticos numéricos sustentan las decisiones de modelamiento y evaluación posteriores.
 \section*{Conclusiones}
+\phantomsection
 \addcontentsline{toc}{section}{Conclusiones}
-La integración reproducible de 64.680 registros y la verificación de calidad establecen una base para comparar tres modelos supervisados. En 2023, las 8.040 denegaciones (26,12\%) justifican evaluar el desempeño sobre la clase positiva. Los análisis de sensibilidad y SVD identificaron una influencia importante del ingreso máximo, mientras que el Bootstrap permitió examinar la incertidumbre de las tasas por grupo. Estos resultados orientan el preprocesamiento robusto y la auditoría posterior. La aptitud para modelar queda condicionada a la imputación y validación interna, a confirmar la disponibilidad previa de las predictoras y a mantener 2024 como prueba independiente. Las disparidades no demuestran discriminación ni eficacia de la revisión preventiva.
+Se integraron 64.680 registros y se eliminaron 58 coincidencias exactas, con 64.622 filas finales. En 2023, 8.028 solicitudes fueron denegadas (26,10\%); el desbalance fundamenta Average Precision. Los análisis de sensibilidad y SVD mostraron la influencia del ingreso máximo, y el Bootstrap cuantificó incertidumbre descriptiva entre grupos. La preparación para S2 requiere imputar y transformar dentro de los folds, confirmar la disponibilidad temporal de las predictoras y reservar 2024 para prueba. Las disparidades observadas no prueban discriminación ni eficacia de una intervención preventiva.
 
 \clearpage
-\setcounter{page}{13}
 \section*{Referencias bibliográficas}
+\phantomsection
 \addcontentsline{toc}{section}{Referencias bibliográficas}
 \begingroup
+\normalsize
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.25em}
+\setstretch{1.5}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{0pt}
 \noindent\hangindent=1.27cm\hangafter=1 Breiman, L. (2001). Random forests. \textit{Machine Learning, 45}(1), 5–32. \url{https://doi.org/10.1023/A:1010933404324}\par
 
 \noindent\hangindent=1.27cm\hangafter=1 Consumer Financial Protection Bureau. (s. f.-a). \textit{Data Browser API documentation}. \url{https://ffiec.cfpb.gov/documentation/api/data-browser/}\par
 
-\noindent\hangindent=1.27cm\hangafter=1 Consumer Financial Protection Bureau. (s. f.-b). \textit{HMDA Data Browser} [Portal de conjuntos de datos]. Recuperado el 11 de diciembre de 2026, de \url{https://ffiec.cfpb.gov/data-browser/data/}\par
+\noindent\hangindent=1.27cm\hangafter=1 Consumer Financial Protection Bureau. (s. f.-b). \textit{HMDA Data Browser}. Recuperado el 11 de diciembre de 2026, de \url{https://ffiec.cfpb.gov/data-browser/data/}\par
 
-\noindent\hangindent=1.27cm\hangafter=1 Consumer Financial Protection Bureau. (s. f.-c). \textit{Public HMDA – LAR data fields} [Diccionario de datos]. \url{https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields/}\par
+\noindent\hangindent=1.27cm\hangafter=1 Consumer Financial Protection Bureau. (s. f.-c). \textit{Public HMDA – LAR data fields}. \url{https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields/}\par
 
 \noindent\hangindent=1.27cm\hangafter=1 Consumer Financial Protection Bureau. (s. f.-d). \textit{Snapshot national loan-level dataset: 2023}. \url{https://ffiec.cfpb.gov/data-publication/snapshot-national-loan-level-dataset/2023}\par
 
@@ -508,9 +501,9 @@ La integración reproducible de 64.680 registros y la verificación de calidad e
 
 \noindent\hangindent=1.27cm\hangafter=1 James, G., Witten, D., Hastie, T., Tibshirani, R., \& Taylor, J. (2023). \textit{An introduction to statistical learning: With applications in Python}. Springer. \url{https://doi.org/10.1007/978-3-031-38747-0}\par
 
-\noindent\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026). \textit{MCDI517} [Repositorio de código y ejemplos docentes]. GitHub. \url{https://github.com/jpmaidana/MCDI517}\par
+\noindent\hangindent=1.27cm\hangafter=1 Maidana, J. P. (2026). \textit{MCDI517}. GitHub. \url{https://github.com/jpmaidana/MCDI517}\par
 
-\noindent\hangindent=1.27cm\hangafter=1 Maidana, J. P., \& Ruete, D. (2026). \textit{Bases de datos disponibles: Proyecto del curso MCDI517} [Guía de curso]. Universidad Andrés Bello.\par
+\noindent\hangindent=1.27cm\hangafter=1 Maidana, J. P., \& Ruete, D. (2026). \textit{Bases de datos disponibles: Proyecto del curso MCDI517}. Universidad Andrés Bello.\par
 
 \noindent\hangindent=1.27cm\hangafter=1 Risso, D. E. (2003). \href{https://github.com/sauriomac/mcdi517-certificacion-ciencia-de-datos/tree/main/docs}{\textit{Métodos numéricos de la física: Representación de punto flotante normalizada}}. Universidad del Bío-Bío.\par
 
@@ -522,14 +515,15 @@ La integración reproducible de 64.680 registros y la verificación de calidad e
 
 \noindent\hangindent=1.27cm\hangafter=1 Saito, T., \& Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \textit{PLOS ONE, 10}(3), Article e0118432. \url{https://doi.org/10.1371/journal.pone.0118432}\par
 
-\noindent\hangindent=1.27cm\hangafter=1 Universidad Andrés Bello. (2026a). \textit{Encuadre estratégico y preparación de datos: Semana 1, evaluación sumativa 1} [Instructivo y rúbrica de evaluación]. Canvas.\par
+\noindent\hangindent=1.27cm\hangafter=1 Universidad Andrés Bello. (2026a). \textit{Encuadre estratégico y preparación de datos: Semana 1, evaluación sumativa 1}. Canvas.\par
 
-\noindent\hangindent=1.27cm\hangafter=1 Universidad Andrés Bello. (2026b). \textit{Semana 1: Planteamiento del problema y preparación de datos} [Diapositivas de clase]. Canvas.\par
+\noindent\hangindent=1.27cm\hangafter=1 Universidad Andrés Bello. (2026b). \textit{Semana 1: Planteamiento del problema y preparación de datos}. Canvas.\par
 
 \noindent\hangindent=1.27cm\hangafter=1 VanderPlas, J. (2017). \textit{Python data science handbook: Essential tools for working with data}. O'Reilly Media. \url{https://www.oreilly.com/library/view/python-data-science/9781491912058/}\par
 
 \endgroup
 \section*{Declaración de uso de IA}
+\phantomsection
 \addcontentsline{toc}{section}{Declaración de uso de IA}
 Se utilizó ChatGPT (OpenAI) para organizar el notebook y el informe, elaborar y depurar código de diagnóstico y análisis, revisar interpretaciones, referencias y redacción. El equipo es responsable de verificar el contenido y la adecuación de este uso a las condiciones de la evaluación.
 \end{document}
