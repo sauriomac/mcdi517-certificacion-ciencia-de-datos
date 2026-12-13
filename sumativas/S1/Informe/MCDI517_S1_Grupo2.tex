@@ -5,7 +5,7 @@
 \usepackage{fontspec}
 \IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{Arimo}\PackageWarningNoLine{MCDI517}{Arial no disponible; instalar Arial antes de entregar}}
 \usepackage{setspace}
-\setstretch{1.3}
+\setstretch{1.5}
 
 % ===================== Página y utilidades ========================
 \usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
@@ -241,9 +241,9 @@ Fuentes: Consumer Financial Protection Bureau (s. f.-a, s. f.-b, s. f.-c). La co
 \end{table}
 \Needspace{2\baselineskip}
 \subsection{Limpieza y transformación: técnica, criterio y efecto}
-Se aplica una lista explícita de campos candidatos, no una conversión global. En variables numéricas seleccionadas, \texttt{NA}, \texttt{Exempt} y vacíos se registran por separado y se convierten a faltantes analíticos. Los códigos categóricos se mantienen como texto. La manipulación de datos tabulares con Pandas se relaciona con VanderPlas (2017). En S2 se imputarán los campos numéricos con la mediana de cada fold, se aplicará One-Hot Encoding a las categorías y se escalarán los campos numéricos cuando el algoritmo lo requiera. Cada paso se ajustará solo con el entrenamiento de cada fold para evitar fuga de información (James et al., 2023; Maidana, 2026).
+Se definen campos candidatos explícitos, sin conversiones globales. En variables numéricas, \texttt{NA}, \texttt{Exempt} y vacíos se registran como faltantes; las categorías se conservan como texto. En S2, los numéricos se imputarán con la mediana, las categorías se codificarán con One-Hot Encoding y se escalarán los campos necesarios. Cada paso se ajustará dentro del fold de entrenamiento para evitar fuga de información (VanderPlas, 2017; James et al., 2023; Maidana, 2026).
 
-Se utiliza una lista conservadora de predictoras candidatas. Los montos y características registrados pueden diferir de los disponibles en la solicitud inicial: antes de uso operativo se debe comprobar disponibilidad real en el instante de revisión. Se excluyen tasas/costos finales, motivos de denegación, AUS, identificadores, proxies geográficos y demografía. La valoración de propiedad y su razón se mantienen solo para EDA por incertidumbre temporal.
+La lista de predictoras excluye tasas y costos finales, motivos de denegación, AUS, identificadores, proxies geográficos y demografía. Como HMDA registra resultados finales, se comprobará la disponibilidad de cada predictor al momento de revisión; \texttt{property\_value} y su razón se reservan al EDA por incertidumbre temporal.
 
 
 \begin{table}[H]
@@ -253,15 +253,15 @@ Se utiliza una lista conservadora de predictoras candidatas. Los montos y caract
 \toprule
 \textbf{Técnica} & \textbf{Criterio} & \textbf{Efecto observado} \\
 \midrule
-Concatenación & Esquema compatible & 30.784 + 33.896 = 64.680 registros originales; 64.622 tras deduplicar \\
-Coincidencias exactas & Una repetición por año representa un duplicado público & 58 eliminadas antes de crear IDs; 64.622 registros; tasa 2023: $-0{,}01439$ pp \\
-Códigos y conversión & Reglas por campo & 2.769 celdas faltantes en 9 campos después de conversión \\
-Dominios positivos & Montos para razones & 0 celdas no positivas convertidas a faltantes \\
-IQR y máximo & No eliminar sin corroborar & 3.934 marcas campo-fila; 1 máximo; 0 filas eliminadas \\
+Concatenación & Esquemas compatibles & 30.784 + 33.896 = 64.680 originales; 64.622 deduplicados \\
+Coincidencias exactas & Repetición exacta por año & 58 eliminadas antes de IDs; tasa 2023: $-0{,}01439$ pp \\
+Códigos y conversión & Reglas por campo & 2.769 faltantes en 9 campos \\
+Dominios positivos & Montos usados en razones & 0 valores no positivos \\
+IQR y máximo & No eliminar sin corroborar & 3.934 marcas; 1 máximo; 0 filas eliminadas \\
 Unidades y razones & Ingreso en miles; denominador positivo & 1.374 razones préstamo/ingreso faltantes \\
-Target y roles & Separar auditoría y prevenir fuga & 9 predictoras candidatas; 4 atributos de auditoría \\
-Partición temporal & Deduplicar por año; no ajustar con 2024 & 30.755 desarrollo; 33.867 prueba \\
-Imputación y codificación & Ajustar dentro de folds & No ajustadas en S1; faltantes explícitos \\
+Target y roles & Separar auditoría y evitar fuga & 9 predictoras; 4 atributos de auditoría \\
+Partición temporal & 2023 desarrollo; 2024 prueba & 30.755 / 33.867; 2024 sin ajuste \\
+Imputación y codificación & Ajustar solo por fold & No aplicada en S1; faltantes explícitos \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -379,7 +379,7 @@ Denegada (3) & 8.028 & 26,10 \% \\
 Las distribuciones presentan colas derechas pronunciadas: la mediana del préstamo es 205.000 USD (cuartiles Q1 y Q3: 95.000 y 335.000 USD), frente a una media de 294.450,17 USD. Las medianas de préstamo e ingreso son inferiores entre las denegadas (105.000 USD y 73 miles de USD reportados) que entre las aprobadas (245.000 USD y 106 miles de USD reportados). Por finalidad, los códigos 1 y 4 registran tasas de 14,95\% ($n=16.219$) y 47,76\% ($n=3.911$); el código 5 tiene un solo caso y no permite una comparación estable. Estas asociaciones descriptivas respaldan evaluar las variables candidatas y métodos robustos, no inferir causalidad. La prevalencia de denegación de 26,10\% fundamenta la elección de Average Precision.
 \Needspace{2\baselineskip}
 \subsection{Equidad e incertidumbre mediante Bootstrap}
-Estimando: tasa de denegación de cada grupo de solicitudes. Se remuestrean instituciones (\texttt{lei}) con reemplazo, conservando sus recuentos por grupo, para considerar dependencia intrainstitucional. 2.000 réplicas, semilla 42, percentiles 2,5 y 97,5 (Efron \& Tibshirani, 1993; Risso, 2019b). Intervalos exploratorios bajo supuesto de instituciones intercambiables; HMDA no es una muestra aleatoria simple. No prueban discriminación ni incertidumbre de un censo fijo. El remuestreo por institución evita tratar todas las solicitudes como observaciones independientes bajo este esquema exploratorio.
+El Bootstrap institucional (\texttt{lei}; 2.000 réplicas, semilla 42, IC percentiles 2,5–97,5; Efron \& Tibshirani, 1993; Risso, 2019b) estima tasas históricas por grupo y considera dependencia intrainstitucional. Bajo intercambiabilidad, los intervalos son exploratorios: HMDA no es muestra aleatoria simple y no permiten inferir discriminación ni incertidumbre censal.
 
 
 \begin{table}[H]
@@ -398,8 +398,8 @@ Male & 9,419 & 29.77 & 24.26–34.93 \\
 \bottomrule
 \end{tabular}
 \end{table}
-Las diferencias observadas entre las categorías Black or African American y White alcanzan 14,78 puntos porcentuales; entre Hispanic or Latino y Not Hispanic or Latino, 10,98 puntos. El intervalo del grupo hispano es más amplio que el del no hispano, y los intervalos de Female y Male se superponen. Los tamaños de grupo y la heterogeneidad institucional condicionan la precisión; los intervalos marginales no constituyen una prueba de diferencias. Factores financieros y de composición pueden contribuir a las disparidades. En S3 se evaluarán FPR y FNR por grupo, distinguiéndolas de las tasas históricas (Hardt et al., 2016).
-\Needspace{2\baselineskip}
+Black–White difiere 14,78 puntos y Hispanic–Not Hispanic, 10,98; el IC hispano es más amplio y Female/Male se superponen. La heterogeneidad limita la precisión; los IC no prueban diferencias. S3 evaluará FPR/FNR por grupo (Hardt et al., 2016).
+\enlargethispage{0.5cm}
 \subsection{Indicadores cuantitativos de calidad}
 \vspace{-0.15cm}
 \begin{table}[H]
@@ -450,20 +450,16 @@ Gradient Boosting & Modelado secuencial de errores (Friedman, 2001) & Imputació
 \end{table}
 \Needspace{2\baselineskip}
 \subsection{Validación temporal y métricas}
-\textbf{Validación:} desarrollo 2023; CV estratificada interna (propuesta 5 folds, semilla 42), con análisis de sensibilidad por LEI si procede. Toda imputación, codificación y escalamiento dentro del pipeline de cada fold. Selección de modelo y umbral únicamente en 2023 mediante predicciones fuera de fold o validación independiente; después reajuste con 2023 y evaluación única en 2024. Una referencia sin aprendizaje será el predictor constante de prevalencia.
+\textbf{Validación:} desarrollo 2023; CV estratificada interna de 5 folds (semilla 42), con sensibilidad por LEI si procede. Imputación, codificación y escalamiento se ajustarán dentro del pipeline de cada fold. Modelo y umbral se seleccionarán solo en 2023, con predicciones fuera de fold o validación independiente; luego se reajustará en 2023 y se probará una vez en 2024. Comparador: predictor constante de prevalencia.
 
-\textbf{Métrica primaria:} Average Precision (AP, resumen de Precision–Recall, no idéntico al área trapezoidal). El desbalance observado justifica priorizar desempeño sobre la clase denegada (Saito \& Rehmsmeier, 2015). Como los falsos negativos dejan sin revisión denegaciones que podrían revisarse, se informarán recall y F2 junto con AP: recall mide la proporción de denegaciones detectadas y F2 da mayor peso al recall que a la precisión a un umbral fijado. El umbral se seleccionará solo en 2023. Complementos: precision, ROC-AUC y calibración; matriz de confusión a umbral fijado. Auditoría futura: FPR/FNR por grupo con denominadores, diferencias e incertidumbre. No hay métricas predictivas todavía.
+\textbf{Métrica primaria:} Average Precision (AP), resumen de Precision–Recall distinto del área trapezoidal. El desbalance justifica priorizar la clase denegada (Saito \& Rehmsmeier, 2015). Se reportarán recall y F2 junto con AP: los falsos negativos omiten denegaciones para revisión; recall mide su detección y F2 da más peso al recall. El umbral se elegirá en 2023. También se informarán precision, ROC-AUC, calibración y matriz de confusión. La auditoría futura comparará FPR/FNR por grupo, con denominadores e incertidumbre. Aún no hay métricas predictivas.
 
 \Needspace{2\baselineskip}
 \subsection{Optimización numérica y umbral}
-Para regresión logística, $p_i=\sigma(x_i^T\beta)$ y se minimiza la log-loss regularizada. Métodos de Newton o cuasi-Newton usan información del gradiente y curvatura; el diagnóstico de condición justifica estudiar escalamiento y regularización. El optimizador se escogerá en S2; aquí no se ajustan coeficientes.
-\[
-J(t)=C_{FP}FP(t)+C_{FN}FN(t).
-\]
-Los costos son escenarios hipotéticos: carga de revisión adicional y oportunidad de revisión perdida. El umbral debe considerar capacidad humana y desempeño de 2023. No se fija un valor sin predicciones ni se ajusta sobre 2024. Se planifican escenarios y contingencia en fases posteriores.
+Para regresión logística, $p_i=\sigma(x_i^T\beta)$ y se minimiza la log-loss regularizada. Newton y cuasi-Newton usan gradiente y curvatura; el diagnóstico de condición motiva estudiar escalamiento y regularización. El optimizador se escogerá en S2, sin ajustar coeficientes en S1. El umbral minimizará $J(t)=C_{FP}FP(t)+C_{FN}FN(t)$ bajo escenarios hipotéticos de carga adicional y oportunidad de revisión perdida. Se considerarán capacidad humana y resultados de 2023; no se fijará sin predicciones ni con 2024.
 
 \paragraph{Continuidad de la matemática aplicada.}
-En S1 se aplicaron análisis de precisión y aritmética computacional, sensibilidad, SVD y Bootstrap mediante simulación Monte Carlo. En S2 se estudiarán escalamiento, regularización, estabilidad y convergencia de los optimizadores; en S3, selección del umbral, escenarios de costos FP/FN e incertidumbre en desempeño y equidad. Así, los diagnósticos numéricos sustentan las decisiones de modelamiento y evaluación posteriores.
+En S1 se aplicaron análisis de precisión, sensibilidad, SVD y Bootstrap/Monte Carlo. S2 estudiará escalamiento, regularización y convergencia; S3, umbrales, costos FP/FN e incertidumbre de desempeño y equidad. Estos métodos numéricos sustentan las decisiones posteriores.
 \section*{Conclusiones}
 \phantomsection
 \addcontentsline{toc}{section}{Conclusiones}
@@ -525,5 +521,5 @@ Se integraron 64.680 registros y se eliminaron 58 coincidencias exactas, con 64.
 \section*{Declaración de uso de IA}
 \phantomsection
 \addcontentsline{toc}{section}{Declaración de uso de IA}
-Se utilizó ChatGPT (OpenAI) para organizar el notebook y el informe, elaborar y depurar código de diagnóstico y análisis, revisar interpretaciones, referencias y redacción. El equipo es responsable de verificar el contenido y la adecuación de este uso a las condiciones de la evaluación.
+Se utilizó para organizar el notebook y el informe, elaborar y depurar código de diagnóstico y análisis, revisar interpretaciones, referencias y redacción.
 \end{document}
