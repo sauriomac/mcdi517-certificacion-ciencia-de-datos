@@ -1,0 +1,4 @@
+variable,vacios,NA,Exempt,no_convertibles,convertibles_no_finitos,finitos,error_abs_max_float32,valores_con_diferencia_float32
+loan_amount,0,0,0,0,0,30784,8.0,1
+income,0,1175,0,1175,0,29609,0.0,0
+property_value,0,799,828,1627,0,29157,8.0,3

@@ -6,3 +6,19 @@ __pycache__/
 
 data/raw/*
 data/processed/*
+
+*.md
+!README.md
+!**/README.md
+
+*.executed.ipynb
+# Artefactos temporales de LaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv
+
+*.toc

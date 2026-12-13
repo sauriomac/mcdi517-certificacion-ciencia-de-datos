@@ -1,0 +1,10 @@
+tecnica,criterio,efecto
+Concatenación,Esquema compatible,30784 + 33896 = 64680 filas
+Coincidencias,Sin clave original; sensibilidad,58 conservadas; cambio de tasa 2023 -0.01439 pp
+Códigos y conversión,Reglas por campo,2802 celdas faltantes en 9 campos después de conversión
+Dominios positivos,Montos para razones,0 celdas no positivas convertidas a faltantes
+IQR y máximo,No eliminar sin corroborar,3935 marcas campo-fila; 1 máximo(s); 0 filas eliminadas
+Unidades y razones,Ingreso en miles; denominador positivo,1393 razones préstamo/ingreso faltantes
+Target y roles,Separar auditoría y prevenir fuga,9 predictoras candidatas; 4 atributos de auditoría
+Partición temporal,No ajustar con 2024,30784 desarrollo; 33896 prueba
+Imputación y codificación,Ajustar dentro de folds,No ajustadas en S1; faltantes explícitos

@@ -1,0 +1,17 @@
+,completitud_pct,completitud_pct,validos_informados_pct,validos_informados_pct,validos_total_pct,validos_total_pct,tipo_correcto,tipo_correcto
+etapa,Antes,Después,Antes,Después,Antes,Después,Antes,Después
+variable,,,,,,,,
+action_taken,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+construction_method,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+denied,,100.0,,100.0,,100.0,,True
+income,96.18308212058211,96.18308212058211,100.0,100.0,96.18308212058211,96.18308212058211,False,True
+income_usd,,96.18308212058211,,100.0,,96.18308212058211,,True
+lien_status,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+loan_amount,100.0,100.0,100.0,100.0,100.0,100.0,False,True
+loan_income_ratio,,95.47492203742203,,100.0,,95.47492203742203,,True
+loan_property_ratio,,94.7147869022869,,100.0,,94.7147869022869,,True
+loan_purpose,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+loan_type,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+occupancy_type,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+preapproval,100.0,100.0,100.0,100.0,100.0,100.0,True,True
+property_value,94.7147869022869,94.7147869022869,100.0,100.0,94.7147869022869,94.7147869022869,False,True

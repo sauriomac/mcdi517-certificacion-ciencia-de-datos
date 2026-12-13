@@ -1,0 +1,7 @@
+year,tipo,filas,columnas,archivo,sha256
+2023,X,30784,10,data/processed/hmda_2023_X.csv,027439330d00b65eea58354e59e695813078dad4b93128b21f9c3d9cacd50ea5
+2023,y,30784,2,data/processed/hmda_2023_y.csv,be871908132ec9cb02bda938622dac98887557508c71fd2969a19cbb56d0ea02
+2023,audit,30784,6,data/processed/hmda_2023_audit.csv,04af99b136e2a3a9a0a893bf30fd34e3b060f9ae5c185cca06be2a9615a55579
+2024,X,33896,10,data/processed/hmda_2024_X.csv,efdbd027ab69d1a62364d60fbd89f9de3d8a3b56c83b257f38798057e81e0adc
+2024,y,33896,2,data/processed/hmda_2024_y.csv,aea2c9fe0c00dee03135680ad192416d3fd29ff375685e7a85a8f5d895c8b545
+2024,audit,33896,6,data/processed/hmda_2024_audit.csv,4294bea62ca63b21953ce40fded2d4e9eb84c946424540b6b0cfd78fa8c7a663

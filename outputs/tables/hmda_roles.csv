@@ -1,0 +1,105 @@
+variable,rol
+row_id,control/trazabilidad
+activity_year,control/trazabilidad
+lei,control/trazabilidad
+derived_msa-md,excluida por lista conservadora
+state_code,control/trazabilidad
+county_code,excluida por lista conservadora
+census_tract,excluida por lista conservadora
+conforming_loan_limit,excluida por lista conservadora
+derived_loan_product_type,excluida por lista conservadora
+derived_dwelling_category,excluida por lista conservadora
+derived_ethnicity,auditoría demográfica
+derived_race,auditoría demográfica
+derived_sex,auditoría demográfica
+action_taken,target/origen
+purchaser_type,excluida por lista conservadora
+preapproval,predictora candidata
+loan_type,predictora candidata
+loan_purpose,predictora candidata
+lien_status,predictora candidata
+reverse_mortgage,excluida por lista conservadora
+open-end_line_of_credit,excluida por lista conservadora
+business_or_commercial_purpose,excluida por lista conservadora
+loan_amount,predictora candidata
+loan_to_value_ratio,excluida por lista conservadora
+interest_rate,excluida por lista conservadora
+rate_spread,excluida por lista conservadora
+hoepa_status,excluida por lista conservadora
+total_loan_costs,excluida por lista conservadora
+total_points_and_fees,excluida por lista conservadora
+origination_charges,excluida por lista conservadora
+discount_points,excluida por lista conservadora
+lender_credits,excluida por lista conservadora
+loan_term,excluida por lista conservadora
+prepayment_penalty_term,excluida por lista conservadora
+intro_rate_period,excluida por lista conservadora
+negative_amortization,excluida por lista conservadora
+interest_only_payment,excluida por lista conservadora
+balloon_payment,excluida por lista conservadora
+other_nonamortizing_features,excluida por lista conservadora
+property_value,EDA solamente
+construction_method,predictora candidata
+occupancy_type,predictora candidata
+manufactured_home_secured_property_type,excluida por lista conservadora
+manufactured_home_land_property_interest,excluida por lista conservadora
+total_units,excluida por lista conservadora
+multifamily_affordable_units,excluida por lista conservadora
+income,excluida por lista conservadora
+debt_to_income_ratio,excluida por lista conservadora
+applicant_credit_score_type,excluida por lista conservadora
+co-applicant_credit_score_type,excluida por lista conservadora
+applicant_ethnicity-1,auditoría demográfica
+applicant_ethnicity-2,auditoría demográfica
+applicant_ethnicity-3,auditoría demográfica
+applicant_ethnicity-4,auditoría demográfica
+applicant_ethnicity-5,auditoría demográfica
+co-applicant_ethnicity-1,auditoría demográfica
+co-applicant_ethnicity-2,auditoría demográfica
+co-applicant_ethnicity-3,auditoría demográfica
+co-applicant_ethnicity-4,auditoría demográfica
+co-applicant_ethnicity-5,auditoría demográfica
+applicant_ethnicity_observed,auditoría demográfica
+co-applicant_ethnicity_observed,auditoría demográfica
+applicant_race-1,auditoría demográfica
+applicant_race-2,auditoría demográfica
+applicant_race-3,auditoría demográfica
+applicant_race-4,auditoría demográfica
+applicant_race-5,auditoría demográfica
+co-applicant_race-1,auditoría demográfica
+co-applicant_race-2,auditoría demográfica
+co-applicant_race-3,auditoría demográfica
+co-applicant_race-4,auditoría demográfica
+co-applicant_race-5,auditoría demográfica
+applicant_race_observed,auditoría demográfica
+co-applicant_race_observed,auditoría demográfica
+applicant_sex,auditoría demográfica
+co-applicant_sex,auditoría demográfica
+applicant_sex_observed,auditoría demográfica
+co-applicant_sex_observed,auditoría demográfica
+applicant_age,auditoría demográfica
+co-applicant_age,auditoría demográfica
+applicant_age_above_62,auditoría demográfica
+co-applicant_age_above_62,auditoría demográfica
+submission_of_application,excluida por lista conservadora
+initially_payable_to_institution,excluida por lista conservadora
+aus-1,excluida por lista conservadora
+aus-2,excluida por lista conservadora
+aus-3,excluida por lista conservadora
+aus-4,excluida por lista conservadora
+aus-5,excluida por lista conservadora
+denial_reason-1,excluida por lista conservadora
+denial_reason-2,excluida por lista conservadora
+denial_reason-3,excluida por lista conservadora
+denial_reason-4,excluida por lista conservadora
+tract_population,excluida por lista conservadora
+tract_minority_population_percent,excluida por lista conservadora
+ffiec_msa_md_median_family_income,excluida por lista conservadora
+tract_to_msa_income_percentage,excluida por lista conservadora
+tract_owner_occupied_units,excluida por lista conservadora
+tract_one_to_four_family_homes,excluida por lista conservadora
+tract_median_age_of_housing_units,excluida por lista conservadora
+income_usd,predictora candidata
+loan_income_ratio,predictora candidata
+loan_property_ratio,EDA solamente
+denied,target/origen
