@@ -1,0 +1,23 @@
+{
+  "modelo": "Gradient Boosting",
+  "regla": "Top-k por lote",
+  "umbral": null,
+  "capacidad_pct": 0.25,
+  "capacidad_tipo": "hipotética",
+  "predictoras": [
+    "loan_type",
+    "loan_purpose",
+    "occupancy_type",
+    "construction_method",
+    "lien_status",
+    "preapproval"
+  ],
+  "hiperparametros": {
+    "model__max_depth": 3
+  },
+  "criterio": "AP máximo con tolerancia 0,005; recall al cupo, Brier, simplicidad; solo 2023",
+  "desempate": "row_id ascendente en scores iguales",
+  "prevalencia_2023": 0.2610307267111039,
+  "evidencia": "Selección y ajuste final realizados antes de cargar X/y 2024.",
+  "sha256_comparacion_2023": "ff933aefeba208a1e2ce8c7892dfcee2f4061bcc0f2c4f1e6d72396636e7553b"
+}

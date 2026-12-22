@@ -1,0 +1,371 @@
+% !TEX program = xelatex
+% Recuperación editable del PDF MCDI517_S2_Grupo2(3).pdf, anterior a los cambios de anexos.
+% Las seis imágenes y el logotipo fueron recuperados del mismo PDF.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{%
+  \setmainfont{Liberation Sans}%
+  \PackageWarningNoLine{MCDI517}{Arial no instalada; instalar antes de entregar}}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}\renewcommand{\refname}{Bibliografía}}
+\usepackage{setspace}
+\setstretch{1.5}
+\usepackage[margin=1.9cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,amsmath,xcolor}
+\graphicspath{{./}{figures/}{../../../outputs/S2/figures/}}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\definecolor{azulHMDA}{HTML}{19334E}
+\definecolor{naranjaHMDA}{HTML}{E2762D}
+\definecolor{grisHMDA}{HTML}{92A6B5}
+\newcommand{\referenciaAPA}[1]{\par\noindent\hangindent=1.27cm\hangafter=1 #1\par}
+\newcommand{\repoURL}{https://github.com/sauriomac/mcdi517-certificacion-ciencia-de-datos}
+\newcommand{\barra}[2]{\textcolor{#1}{\rule{#2}{9pt}}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\IfFileExists{logo_unab.png}{\includegraphics[height=2.2cm]{logo_unab.png}\\[0.5cm]}{\textbf{Universidad Andrés Bello}\\[0.5cm]}
+Magíster en Ciencia de Datos e Inteligencia Artificial\\
+MCDI517: Actividad de certificación en Ciencia de Datos\\[1cm]
+{\Large\bfseries Evaluación Sumativa 2}\\[0.4cm]
+{\large Modelado, evaluación y comunicación de resultados}\\[0.8cm]
+{\Large\bfseries Predicción de denegación de solicitudes hipotecarias con evaluación de equidad mediante Machine Learning}\\[0.8cm]
+Informe técnico grupal --- Grupo 02\\[0.5cm]
+\begin{flushleft}
+\textbf{Integrantes:} Enzo Pinilla, Claudio Alarcón y Luis Rodrigo Espinoza\\
+\textbf{Dataset:} HMDA --- Delaware, Estados Unidos (2023--2024)\\
+\textbf{Docente:} Dr. Jean Paul Maidana González\\
+\textbf{Año:} 2026\\
+\textbf{Repositorio:} \url{\repoURL}\\
+\textbf{Dashboard Power BI:} \url{https://app.powerbi.com/view?r=eyJrIjoiODY1YmU0ZDgtMmE4OC00MjdhLThhYzMtYWYyMjYyZjg5OWJmIiwidCI6IjZmZDQ4ZjQxLWFmODEtNDVhNS05YzFlLWUzOTkwYmMyN2U3YyIsImMiOjR9&pageName=6eda11ed2af1b350a670}
+\end{flushleft}
+\vfill
+\end{titlepage}
+\clearpage
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+
+\section*{Introducción}
+\addcontentsline{toc}{section}{Introducción}
+La evaluación de solicitudes hipotecarias exige conciliar la disponibilidad de recursos para revisar antecedentes y las consecuencias de una eventual denegación para el solicitante. El presente estudio examina la posibilidad de priorizar casos para una segunda revisión humana mediante registros públicos de la Home Mortgage Disclosure Act (HMDA). La fuente permite analizar resultados históricos reportados, pero no contiene la trazabilidad operativa necesaria para reconstruir el instante exacto de captura de cada campo ni para estimar el efecto causal de una intervención (Consumer Financial Protection Bureau [CFPB], s.\,f.-a, s.\,f.-c).
+
+A partir de la preparación realizada en la Sumativa 1, se comparan tres algoritmos supervisados, se selecciona un modelo y se define una política de revisión con capacidad limitada. La evaluación posterior utiliza 2024 como prueba temporal, conservando los atributos sensibles únicamente para auditar el desempeño. Se sigue el encuadre del curso, sus criterios de evaluación y los recursos docentes (Maidana, 2026; Maidana \& Ruete, 2026; Universidad Andrés Bello, 2026).
+
+\section{Síntesis y actualización del encuadre}
+El responsable de la decisión es el analista o supervisor de revisión hipotecaria. La acción consiste en ordenar casos para una segunda lectura de antecedentes antes de comunicar una resolución; el modelo no autoriza, recomienda ni automatiza la concesión o denegación de crédito. La unidad es la solicitud registrada, no una persona. El objetivo binario vale 1 para denegación histórica (\texttt{action\_taken}=3) y 0 para originación o aprobación no aceptada (acciones 1 y 2). Se limita el análisis a Delaware: desarrollo 2023 y prueba temporal 2024.
+
+Se atendió la retroalimentación de S1: el informe usa idioma español; se evaluaron las nueve predictoras y se ajustan imputación mediana y one-hot dentro de cada pliegue; AP se contrasta con la prevalencia de 26,10\%. HMDA no registra timestamps, por lo que la disponibilidad de cada campo antes de revisar no puede verificarse. Los tres campos monetarios se excluyen del modelo principal; las seis categóricas quedan condicionadas a confirmación institucional. El conjunto de nueve variables se conserva solo como contraste retrospectivo en 2023 (véase la sección 02 del notebook; CFPB, s.\,f.-b, s.\,f.-c, s.\,f.-d).
+
+Un falso positivo representa carga adicional de revisión respecto de la etiqueta histórica y posibles demoras; un falso negativo omite una oportunidad de revisión preventiva. Como no existe una capacidad documentada por el responsable, se plantea un cupo hipotético del 25\%, cuya utilidad se estudia junto con otros escenarios. Se prioriza detección bajo restricción de recursos, sin atribuir una cantidad de denegaciones evitadas ni costos monetarios observados.
+
+\section{Modelamiento y evaluación comparativa}
+\subsection{Entrenamiento y validación}
+\textbf{Integridad de los datos.} La preparación de S1 redujo 64.680 filas originales a 64.622, al eliminar 58 coincidencias exactas. El notebook verifica las huellas SHA-256 de las fuentes, alineación y unicidad de identificadores, y reconstruye las nueve predictoras, etiquetas y campos de auditoría de 2023. Los 33.867 registros de 2024 se reservan; sus valores y etiquetas no se utilizan durante ajuste ni selección.
+
+\begin{table}[htbp]\centering
+\caption{Distribución de registros y reserva temporal}
+\label{tab:datos}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Período & Originales & Procesados & Retirados\\\midrule
+2023 (desarrollo) & 30.784 & 30.755 & 29\\
+2024 (prueba) & 33.896 & 33.867 & 29\\
+Total & 64.680 & 64.622 & 58\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} Notebook, sección 01. Las coincidencias exactas no prueban identidad de solicitudes originales.
+\end{table}
+
+En 2023 existen 8.028 denegaciones y 22.727 no denegaciones (prevalencia 26,10\%). El ingreso presenta 1.156 faltantes y su cociente con el monto, 1.374. Las seis categóricas no presentan faltantes en desarrollo; la imputación por moda se conserva para robustez ante valores ausentes. Se utiliza \texttt{OneHotEncoder} con categorías desconocidas ignoradas. En la variante retrospectiva, los campos numéricos se imputan mediante mediana y se utiliza escalamiento estándar para regresión logística. Las transformaciones se ajustan dentro de cada pliegue (James et al., 2023).
+
+Se utiliza validación cruzada anidada: cinco pliegues externos estratificados, comunes a todos los modelos (semilla 42), y tres internos para seleccionar hiperparámetros mediante Average Precision (AP). Cada validación externa tiene 6.151 registros y 1.605 o 1.606 denegaciones. Las predicciones fuera de pliegue (\textit{out-of-fold}, OOF) se obtienen exclusivamente de observaciones no incluidas en el ajuste correspondiente. La comparación comprende seis combinaciones de modelo y conjunto de variables, cada una con cinco evaluaciones externas.
+
+\begin{table}[htbp]\centering
+\caption{Configuración y decisiones de entrenamiento}
+\label{tab:config}
+\begin{tabularx}{\textwidth}{@{}p{3.35cm}X@{}}
+\toprule
+Modelo & Hiperparámetros y búsqueda interna\\\midrule
+Regresión logística & L-BFGS, penalización L2; $C\in\{0{,}1;1\}$; máximo 2.000 iteraciones.\\
+Random Forest & 100 árboles; profundidad máxima 6 o 12; mínimo 15 casos por hoja; raíz del número de variables.\\
+Gradient Boosting & 100 etapas; profundidad máxima 2 o 3; tasa de aprendizaje 0,05; mínimo 15 casos por hoja.\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} Notebook, sección 03. Búsqueda de dos configuraciones por algoritmo para acotar complejidad y costo computacional.
+\end{table}
+
+Los hiperparámetros seleccionados en los cinco pliegues externos del escenario principal fueron: logística, $C=1$ en los cinco; Random Forest, profundidad 6 en el primero y 12 en los cuatro restantes; Gradient Boosting, profundidad 3 en todos. El contraste retrospectivo seleccionó $C=1$, profundidad 12 y profundidad 3, respectivamente, en todos los pliegues. Se preservó el mismo esquema de evaluación. Los parámetros elegidos y resultados internos se registran en \texttt{metricas\_pliegues.csv} y \texttt{busqueda\_hiperparametros.csv}.
+
+\subsection{Evaluación comparativa del desempeño}
+Se adopta AP como métrica principal por el desbalance y por su relación con la ordenación de las solicitudes de la clase denegada (Saito \& Rehmsmeier, 2015). La AP calcula una suma ponderada de precisiones por incrementos de recall, y no corresponde a la integración trapezoidal de una curva precisión--recall. La prevalencia de 0,2610 es la referencia para una puntuación sin capacidad de ordenación. Se complementa AP con ROC-AUC, Brier y las métricas operacionales precisión, recall y F2. El Brier mide el error cuadrático de las puntuaciones probabilísticas frente al objetivo observado, aunque por sí solo no acredita calibración adecuada.
+
+\begin{table}[htbp]\centering
+\caption{Comparación OOF en 2023: seis predictoras conservadoras}
+\label{tab:ap}
+\begin{tabularx}{\textwidth}{@{}Xrrrrr@{}}
+\toprule
+Modelo & AP OOF & AP media & DE & ROC-AUC & Brier\\\midrule
+Regresión logística & 0,4594 & 0,4584 & 0,0073 & 0,7483 & 0,1661\\
+Random Forest & \textbf{0,4949} & 0,4865 & 0,0075 & \textbf{0,7593} & \textbf{0,1609}\\
+Gradient Boosting & 0,4931 & 0,4846 & 0,0078 & 0,7578 & 0,1611\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} AP OOF y media por pliegue son estimaciones distintas; DE es desviación estándar muestral en cinco pliegues.
+\end{table}
+
+
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.82\textwidth]{comparacion_ap_2023.png}
+\caption{Average Precision OOF frente a prevalencia en desarrollo 2023.}
+\label{fig:ap_python}
+\end{figure}
+
+
+Los tres modelos superan 0,2610. La regresión logística presenta una representación más interpretable y menor complejidad, aunque su AP es inferior a la de los modelos de árboles. Random Forest obtiene la mayor AP, el mayor ROC-AUC y el menor Brier, coherente con su capacidad para representar interacciones mediante conjuntos de árboles (Breiman, 2001). Gradient Boosting ajusta sucesivamente errores (Friedman, 2001) y alcanza una AP muy cercana, 0,4931 frente a 0,4949. La diferencia de 0,0018 debe interpretarse con prudencia: la dispersión entre pliegues no es un intervalo de confianza ni permite afirmar superioridad estadística.
+
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.82\textwidth]{precision_recall_2023.png}
+\caption{Curvas precisión--recall OOF para los tres modelos, 2023.}
+\label{fig:pr}
+\end{figure}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.82\textwidth]{roc_2023.png}
+\caption{Curvas ROC OOF para los tres modelos, 2023.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.82\textwidth]{calibracion_2023.png}
+\caption{Calibración OOF por cuantiles en desarrollo 2023.}
+\label{fig:calibracion}
+\end{figure}
+
+\subsection{Capacidad de revisión y consecuencias de los errores}
+
+La restricción operacional se implementa mediante selección de los $k$ casos con puntuación más alta (\textit{top-k}), con
+\[
+ k=\lfloor 0{,}25\, n\rfloor.
+\]
+El orden es descendente por puntuación y, ante empates, ascendente por identificador sintético. El identificador solo resuelve empates, no actúa como predictor. No se trata de fijar un umbral numérico de probabilidad universal: el corte corresponde a la última solicitud seleccionada en cada lote. En escenarios de cupo estricto, esta regla permite mantener el volumen de revisión. Su implementación prospectiva requiere acordar periodicidad de los lotes, capacidad efectiva y un criterio de desempate operacionalmente aceptable.
+
+\begin{table}[htbp]\centering
+\caption{Evaluación operacional OOF con 25\% de capacidad}
+\label{tab:operacional}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Modelo & Recall & Precisión & F2 & Revisadas\\\midrule
+Regresión logística & 46,34\% & 48,39\% & 0,4673 & 7.688\\
+Random Forest & 47,20\% & 49,28\% & 0,4760 & 7.688\\
+Gradient Boosting & \textbf{47,32\%} & \textbf{49,41\%} & \textbf{0,4773} & 7.688\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} La proporción efectiva es 7.688/30.755, que redondea a 25,00\%. F2 asigna mayor peso al recall; no representa un costo monetario.
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Conteos de la matriz de confusión en 2023 al cupo común}
+\label{tab:matriz23}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Modelo & VP & FP & FN & VN\\\midrule
+Regresión logística & 3.720 & 3.968 & 4.308 & 18.759\\
+Random Forest & 3.789 & 3.899 & 4.239 & 18.828\\
+Gradient Boosting & 3.799 & 3.889 & 4.229 & 18.838\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} Notebook, sección 05. VP: denegada alertada; FP: no denegada alertada; FN: denegada sin alerta; VN: no denegada sin alerta.
+\end{table}
+
+A igual carga de revisión, Gradient Boosting detecta diez denegaciones históricas más que Random Forest y 79 más que la regresión logística. Su ventaja operacional se refleja en recall, precisión y F2. No obstante, ningún modelo identifica todas las denegaciones: incluso el de mayor recall deja 4.229 sin priorizar en desarrollo. Esto limita la posibilidad de interpretar el sistema como sustituto de una revisión integral.
+
+El notebook evalúa capacidades de 10, 15, 20, 25, 30, 40 y 50\% mediante la misma población OOF, guardando resultados en \texttt{capacidad.csv} y los cortes observados en \texttt{cortes\_topk\_2023.csv}. El cupo no se determina con etiquetas de prueba ni mediante interpolación de puntuaciones discretas con empates. No se afirma que el 25\% represente un óptimo económico, porque no existen costos observados ni una capacidad validada por el responsable.
+
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.82\textwidth]{capacidad_2023.png}
+\caption{Denegaciones históricas detectadas frente a capacidad de revisión en desarrollo.}
+\label{fig:capacidad}
+\end{figure}
+
+\subsection{Selección del modelo y congelación de la regla}
+Se selecciona el algoritmo exclusivamente con el conjunto conservador de 2023. El criterio implementado admite los candidatos que estén a no más de 0,005 AP del máximo observado; dentro de ese margen práctico se prioriza recall al cupo común, seguido de Brier y simplicidad. El margen no se interpreta como significancia estadística. Random Forest y Gradient Boosting quedan dentro de él, pero el segundo registra mayor detección con el mismo número de revisiones.
+
+Por ello se selecciona \textbf{Gradient Boosting}. La búsqueda interna final con todo 2023 fija profundidad máxima 3, 100 etapas, tasa de aprendizaje 0,05 y mínimo 15 casos por hoja. La decisión guardada en \texttt{decision\_congelada\_2023.json} incluye el modelo, las seis variables, los parámetros, la capacidad hipotética de 25\%, la regla top-k y una huella SHA-256 de la tabla de comparación. Solamente después se realiza la evaluación temporal. No se reajusta la selección utilizando 2024.
+
+
+\subsection{Contraste con nueve predictoras y métodos numéricos}
+Para mantener continuidad con la Sumativa 1, se compara de forma independiente la versión retrospectiva de nueve variables bajo los mismos pliegues y capacidad. El monto, ingreso y cociente ingresan a los pipelines numéricos mediante imputación por mediana y, para logística, escalamiento estándar, sin transformar globalmente el conjunto antes de separar los pliegues.
+
+\begin{table}[htbp]\centering
+\caption{Sensibilidad al conjunto de predictoras: desarrollo 2023}
+\label{tab:contraste}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Modelo & AP (6) & AP (9) & Recall (9) & Prec. (9)\\\midrule
+Regresión logística & 0,4594 & 0,5188 & 49,99\% & 52,20\%\\
+Random Forest & 0,4949 & 0,6235 & 55,31\% & 57,75\%\\
+Gradient Boosting & 0,4931 & 0,6066 & 54,33\% & 56,74\%\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} Notebook, sección 05, ejecución 8. Las métricas de detección corresponden al cupo del 25\%. Las nueve variables se estudian solo de forma retrospectiva.
+\end{table}
+
+La AP aumenta al incorporar los tres campos monetarios. En particular, Random Forest alcanza 0,6235 en el contraste frente a 0,4949 en el principal. Esto evidencia sensibilidad a los campos adicionales, pero no demuestra que todo el incremento sea fuga de información ni que tales campos puedan utilizarse prospectivamente. Se mantiene el escenario conservador por la restricción temporal, aun a costa de menor AP.
+
+\textbf{Optimización y estabilidad numérica.} La regresión logística utiliza regularización L2 y el optimizador cuasi-Newton L-BFGS. Si $z_i=x_i^\top\beta$, la pérdida logística individual se expresa como
+\[
+ \ell_i=\log(1+\exp(z_i))-y_i z_i.
+\]
+En el notebook se utiliza \texttt{numpy.logaddexp(0,z)} para evaluar el primer término de manera estable, evitando calcular directamente exponenciales grandes; se contrasta la pérdida con \texttt{log\_loss} (Risso, 2019). El diagnóstico conserva la discrepancia absoluta, la norma de coeficientes, la cantidad de iteraciones y los avisos capturados en \texttt{diagnostico\_numerico.csv}. La comprobación de que todas las estimaciones logísticas seleccionadas terminan antes de las 2.000 iteraciones se ejecuta sin error. Esta evidencia apoya la estabilidad del procedimiento, pero no constituye una garantía de generalización ni modifica el criterio de selección. El valor máximo de discrepancia se registra en el resumen JSON de la ejecución.
+
+El uso de métodos numéricos se acota a optimización, regularización, aritmética estable y análisis discreto de capacidad. No se incorporan algoritmos matemáticos adicionales sin relación directa con el problema.
+
+
+\subsection{Evaluación temporal del modelo seleccionado}
+La prueba temporal consta de 33.867 solicitudes de 2024, de las cuales 8.578 corresponden a denegaciones (25,33\%). Se aplica exclusivamente el modelo congelado, con las mismas seis predictoras y política de revisión, priorizando $\lfloor 0{,}25\times33.867\rfloor=8.466$ casos. El score observado del último caso elegido es 0,3997; no es un nuevo umbral ajustado mediante etiquetas de prueba.
+
+\begin{table}[htbp]\centering
+\caption{Comparación temporal de Gradient Boosting}
+\label{tab:temporal}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+Indicador & 2023 (OOF) & 2024 (prueba)\\\midrule
+Solicitudes & 30.755 & 33.867\\
+Prevalencia de denegación & 26,10\% & 25,33\%\\
+Average Precision & 0,4931 & 0,4502\\
+ROC-AUC & 0,7578 & 0,7437\\
+Brier & 0,1611 & 0,1630\\
+Recall & 47,32\% & 47,02\%\\
+Precisión & 49,41\% & 47,64\%\\
+F2 & 0,4773 & 0,4714\\
+Solicitudes revisadas & 7.688 & 8.466\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} Notebook, secciones 05 y 07. No se utiliza la prueba para seleccionar ni ajustar el modelo.
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Matriz de confusión del modelo congelado (2024)}
+\label{tab:matriz24}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Regla & No denegada & Denegada & Total\\\midrule
+Con alerta & 4.433 (FP) & 4.033 (VP) & 8.466\\
+Sin alerta & 20.856 (VN) & 4.545 (FN) & 25.401\\
+Total & 25.289 & 8.578 & 33.867\\\bottomrule
+\end{tabularx}
+\end{table}
+
+En 2024, AP se mantiene por encima de la prevalencia del mismo período (0,4502 frente a 0,2533), aunque disminuye en relación con 2023. La precisión cae de 49,41\% a 47,64\% y recall permanece cercano al valor de desarrollo. Esto es evidencia retrospectiva de capacidad de ordenación con una carga determinada, no de estabilidad garantizada ante cambios futuros. La oportunidad de revisión omitida es importante: 4.545 de 8.578 denegaciones históricas quedan sin alerta. Tampoco todas las alertas pertenecen a la clase denegada: 4.433 representan revisión adicional respecto de la etiqueta histórica.
+
+
+\subsection{Auditoría de equidad}
+Los atributos de raza, etnia, sexo y edad se incorporan solo después de producir las predicciones de 2024 y se alinean por identificador. Se comparan dos tasas de error por grupo:
+\[
+ FPR=\frac{FP}{FP+VN},\qquad
+ FNR=\frac{FN}{FN+VP}.
+\]
+La auditoría utiliza una política común para todos los grupos. Se fusionan categorías con menos de 30 registros por atributo y, si el grupo resultante permanece por debajo del límite, se conserva únicamente en la salida interna. En las salidas se conservan denominadores por clase; un grupo de más de 30 registros puede igualmente tener pocos positivos o negativos. Los intervalos de Wilson del 95\% son descriptivos y no corrigen dependencia por institución. Las diferencias de error merecen análisis, pero no establecen causalidad ni acreditan ausencia o presencia de discriminación (Hardt et al., 2016).
+
+\begin{table}[htbp]\centering
+\caption{Ejemplos de diferencias en errores por grupo (2024)}
+\label{tab:equidad}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Grupo & Pos. & Neg. & FPR & FNR\\\midrule
+Asiático & 360 & 1.482 & 6,68\% & 66,11\%\\
+Negro o afroamericano & 2.124 & 3.942 & 17,30\% & 52,26\%\\
+Blanco & 4.011 & 15.231 & 19,63\% & 49,31\%\\
+Hispano o latino & 670 & 1.468 & 14,24\% & 49,70\%\\
+No hispano o latino & 6.077 & 19.647 & 18,42\% & 51,59\%\\
+Femenino & 2.654 & 6.358 & 19,57\% & 49,28\%\\
+Masculino & 2.993 & 7.677 & 18,29\% & 51,55\%\\
+Menor de 25 años & 151 & 641 & 6,08\% & 38,41\%\\
+Mayor de 74 años & 496 & 1.255 & 25,34\% & 56,45\%\\\bottomrule
+\end{tabularx}
+\par\textit{Nota.} Notebook, sección 08, ejecución 11. Pos./Neg. son denegaciones/no denegaciones históricas de cada grupo. Los atributos se analizan separadamente: no sumar grupos de distintos atributos.
+\end{table}
+
+Entre las categorías de raza ejemplificadas, la FNR del grupo asiático (66,11\%, 238/360) supera la del grupo blanco (49,31\%, 1.978/4.011) en 16,80 puntos porcentuales, mientras que su FPR es menor (6,68\% frente a 19,63\%). En los grupos con menor denominador debe extremarse la cautela: por ejemplo, la categoría nativa hawaiana u otra isla del Pacífico tiene 66 registros y solo 29 positivos; 12 FN implican una FNR de 41,38\% pero un intervalo descriptivo Wilson de 25,51--59,26\%. Las brechas pueden reflejar composición, condiciones no observadas y decisiones históricas. No se ajusta la regla de revisión mediante atributos sensibles. Para cualquier implementación futura corresponde una evaluación específica de equidad, privacidad y del marco aplicable al crédito, sin afirmar cumplimiento de Regulation B a partir de este estudio.
+
+
+\section{Comunicación de resultados}
+El producto ejecutivo se orienta al responsable de revisión, traduciendo el rendimiento a unidades de trabajo y consecuencias. En lugar de comunicar exclusivamente AP, se exhibe la cantidad de solicitudes que requieren una segunda lectura, las denegaciones históricas identificadas, las no detectadas y la carga adicional. El dashboard Power BI con tablas de comparación, capacidad, prueba temporal y equidad está disponible en \url{https://app.powerbi.com/view?r=eyJrIjoiODY1YmU0ZDgtMmE4OC00MjdhLThhYzMtYWYyMjYyZjg5OWJmIiwidCI6IjZmZDQ4ZjQxLWFmODEtNDVhNS05YzFlLWUzOTkwYmMyN2U3YyIsImMiOjR9&pageName=6eda11ed2af1b350a670}. Las predicciones individuales, identificadores y detalles de auditoría se mantienen fuera de un reporte de acceso público.
+
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=0.82\textwidth]{errores_2024.png}
+\caption{Conteos de la matriz de confusión en la prueba temporal 2024.}
+\label{fig:errores}
+\end{figure}
+
+
+
+\textbf{Hallazgo ejecutivo.} Si la capacidad fuese 25\%, el modelo permitiría priorizar 8.466 expedientes de los 33.867 evaluados. De ellos, 4.033 corresponden a denegaciones históricas: se detecta el 47,02\% de las 8.578 denegaciones, con 47,64\% de precisión. Quedan 4.545 sin priorizar. Este resultado no equivale a 4.033 denegaciones prevenidas.
+
+\textbf{Recomendación provisional.} Evaluar un piloto de segunda revisión humana únicamente si se confirma la disponibilidad de las seis predictoras en el momento de revisión, el presupuesto de trabajo y un criterio de desempate apropiado. El modelo no sustituye la evaluación de cada solicitud. Se recomienda seguimiento de la carga, detección, calibración, deriva y tasas de error por grupo; si estos indicadores no satisfacen las condiciones operativas y éticas definidas, debe suspenderse o revisarse el piloto. La priorización es una hipótesis de apoyo que requiere validación prospectiva.
+
+\section*{Conclusiones}
+\addcontentsline{toc}{section}{Conclusiones}
+La comparación sobre HMDA Delaware muestra que los tres clasificadores superan la prevalencia de desarrollo, 26,10\%. Random Forest alcanza la mayor AP del escenario conservador, mientras que Gradient Boosting ofrece un mejor equilibrio operacional al cupo supuesto del 25\%, al detectar 3.799 denegaciones históricas en 2023, frente a 3.789 de Random Forest. La selección se realiza mediante el criterio definido antes de evaluar 2024; en prueba, el algoritmo obtiene AP 0,4502 y recall de 47,02\%.
+
+La exclusión de los tres campos monetarios del modelo principal responde a la incertidumbre sobre su disponibilidad temporal, aunque el contraste de nueve variables muestre mayor desempeño retrospectivo. Las seis categóricas tampoco acreditan disponibilidad prospectiva sin verificación institucional. La auditoría identifica diferencias de FPR y FNR que requieren análisis complementario. El aporte del proyecto consiste en convertir las métricas en consecuencias interpretables bajo capacidad limitada, conservando trazabilidad y una separación temporal explícita. No demuestra causalidad, eficacia de una intervención ni aptitud para decisiones automáticas de crédito.
+
+\section*{Bibliografía}
+\addcontentsline{toc}{section}{Bibliografía}
+\referenciaAPA{Breiman, L. (2001). Random forests. \textit{Machine Learning, 45}(1), 5--32. \url{https://doi.org/10.1023/A:1010933404324}}
+\referenciaAPA{Consumer Financial Protection Bureau. (s.\,f.-a). \textit{HMDA Data Browser}. \url{https://ffiec.cfpb.gov/data-browser/data/}}
+\referenciaAPA{Consumer Financial Protection Bureau. (s.\,f.-b). \textit{Home Mortgage Disclosure Act: Filing instructions guide, 2023, tables}. \url{https://ffiec.cfpb.gov/documentation/fig/2023/tables/}}
+\referenciaAPA{Consumer Financial Protection Bureau. (s.\,f.-c). \textit{Public HMDA -- LAR data fields} [Diccionario de datos]. \url{https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields/}}
+\referenciaAPA{Consumer Financial Protection Bureau. (s.\,f.-d). \textit{Section 1003.4: Compilation of reportable data}. \url{https://www.consumerfinance.gov/rules-policy/regulations/1003/4/}}
+\referenciaAPA{Equal Credit Opportunity Act (Regulation B), 12 C.F.R. pt. 1002. \url{https://www.consumerfinance.gov/rules-policy/regulations/1002/}}
+\referenciaAPA{Friedman, J. H. (2001). Greedy function approximation: A gradient boosting machine. \textit{The Annals of Statistics, 29}(5), 1189--1232. \url{https://doi.org/10.1214/aos/1013203451}}
+\referenciaAPA{Hardt, M., Price, E., \& Srebro, N. (2016). Equality of opportunity in supervised learning. \textit{Advances in Neural Information Processing Systems, 29}, 3315--3323. \url{https://proceedings.neurips.cc/paper_files/paper/2016/hash/6a9659feb1216f14f7384ba499518b38-Abstract.html}}
+\referenciaAPA{James, G., Witten, D., Hastie, T., Tibshirani, R., \& Taylor, J. (2023). \textit{An introduction to statistical learning: With applications in Python}. Springer. \url{https://doi.org/10.1007/978-3-031-38747-0}}
+\referenciaAPA{Maidana, J. P. (2026). \textit{MCDI517} [Repositorio de código y ejemplos docentes]. GitHub. \url{https://github.com/jpmaidana/MCDI517}}
+\referenciaAPA{Maidana, J. P., \& Ruete, D. (2026). \textit{Bases de datos disponibles: Proyecto del curso MCDI517} [Guía de curso]. Universidad Andrés Bello.}
+\referenciaAPA{Risso, D. E. (2019).
+\textit{Métodos numéricos de la física:
+Aritmética computacional y errores}.
+Universidad del Bío-Bío.}
+\referenciaAPA{Saito, T., \& Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \textit{PLOS ONE, 10}(3), e0118432. \url{https://doi.org/10.1371/journal.pone.0118432}}
+\referenciaAPA{Universidad Andrés Bello. (2026). \textit{Semana 2: Modelamiento y evaluación} [Instructivo y rúbrica de evaluación]. Canvas.}
+
+\section*{Declaración de uso de IA}
+\addcontentsline{toc}{section}{Declaración de uso de IA}
+Se utilizó para organizar el notebook y el informe, elaborar y depurar código de diagnóstico y análisis, revisar interpretaciones, referencias y redacción.
+
+
+
+\clearpage
+\appendix
+\section{Capturas del dashboard Power BI}
+
+Las capturas corresponden a las tres páginas publicadas del dashboard y documentan el panorama, la capacidad de revisión y la auditoría de equidad.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.86\textwidth,height=0.62\textheight,keepaspectratio]{dashboard_01_panorama.png}
+\caption{Panorama de la evaluación temporal 2024.}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{dashboard_02_capacidad.png}
+\caption{Capacidad de revisión y errores de clasificación.}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{dashboard_03_equidad.png}
+\caption{Equidad y recomendación condicionada.}
+\end{figure}
+
+\end{document}
